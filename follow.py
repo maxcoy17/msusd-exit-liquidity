@@ -163,7 +163,7 @@ def sellers(everything):
     print(f"  USDC in both pools at the end   {usdc_balance(UNISWAP_POOL, end) + balancer_usdc(end):>16,.2f}")
     print(f"  msUSD everybody else sold       {sum(sold.values()):>16,.2f}   sales minus purchases")
     print(f"  msUSD the bots bought           {bots:>16,.2f}")
-    print(f"  {sum(v > 1 for v in sold.values())} wallets sold more than they bought. The largest sold {max(sold.values()):,.0f}.")
+    print(f"  {sum(v > 1 for v in sold.values())} wallets sold over 1 msUSD more than they bought. The largest: {max(sold.values()):,.0f}.")
 
 
 if __name__ == "__main__":

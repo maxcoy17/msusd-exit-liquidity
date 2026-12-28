@@ -1,10 +1,10 @@
 # Data
 
-Times are UTC. Amounts are whole tokens unless the column says `raw`. Everything comes from public Ethereum nodes.
+Times are UTC. Amounts are whole tokens unless the column says `raw`. Everything comes from public Ethereum nodes. The scripts check these files against the blockchain, but they do not collect them again from zero.
 
 **`exit_hourly.csv`**: one row per hour, 20 April to 24 June 2026 (1,584 rows). `usdc_for_100000` is what the two pools would have paid for 100,000 msUSD at that block, splitting the order in steps of 5%. `issuer_usdc` is the USDC in the issuer's custody wallet and its redemption contract, added together.
 
-**`compare_hourly.csv`**: the same three sales for five other coins (9,081 rows). Each number is the best single pool, not a mix of pools. NUSD continues until 13 August, the day its pool was emptied.
+**`compare_hourly.csv`**: the same three sales for five other coins (9,081 rows). Each number is the best single pool, not a mix of pools. Mixing could only make the gap smaller, so this does not hide any alarm. NUSD continues until 13 August, the day its pool was emptied. From 11:13:59 that day the NUSD contract blocks the pool, so the last twelve rows are quotes nobody could have used.
 
 **`trades.csv`**: every trade in the two msUSD pools, 7 June to 20 June 12:35 (794 rows, 599 transactions). A transaction that uses both pools has two rows or more. `first_in_block` is `yes` when nothing else touched that pool earlier in the same block, so the trade can be repeated from the block before. `is_bot` marks the operator of the two bots.
 

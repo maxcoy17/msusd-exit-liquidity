@@ -107,7 +107,8 @@ def blocks_at(moments):
 
 def best_exit(orders):
     """For each (amount, block): the most USDC the two pools would have paid together.
-    An order up to 1,000 goes whole to the better pool. A larger one is split in steps of 5%."""
+    An order up to 1,000 goes whole to the better pool. A larger one is split in steps of 5%.
+    If a pool refuses its part, that split does not count: the order would not be sold whole."""
     calls, result, k = [], [], 0
     steps = [1 if amount <= 1_000 else STEPS for amount, _ in orders]
     for (amount, block), n in zip(orders, steps):
@@ -117,7 +118,8 @@ def best_exit(orders):
     paid = quotes(calls)
     for n in steps:
         uni, bal = [0] + paid[k:k + 2 * n:2], [0] + paid[k + 1:k + 2 * n:2]
-        result.append(max(uni[i] + bal[n - i] for i in range(n + 1)) / 10 ** 6)
+        whole = [uni[i] + bal[n - i] for i in range(n + 1) if (i == 0 or uni[i]) and (i == n or bal[n - i])]
+        result.append(max(whole, default=0) / 10 ** 6)
         k += 2 * n
     return result
 
